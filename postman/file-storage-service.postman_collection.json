@@ -1,0 +1,161 @@
+{
+  "info" : {
+    "name" : "file-storage-service Postman Collection",
+    "description" : "Upload, download, and manage files (images, documents, videos) with metadata\nand access control. Supports multipart uploads and temporary URLs.\n\n\nOpenAPI version: 1.0.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://gateway.probestack.io/storage/v1",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "ownerId",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "mimeType",
+    "value" : "",
+    "type" : "string",
+    "description" : "Filter by content type (e.g., image/png)"
+  }, {
+    "key" : "page",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "size",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "fileId",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "expiry",
+    "value" : "",
+    "type" : "string",
+    "description" : "URL expiry in seconds"
+  } ],
+  "item" : [ {
+    "name" : "List files",
+    "request" : {
+      "method" : "GET",
+      "description" : "List files\n\nResponses:\n- 200: Files fetched\n- 401: Unauthorized\n- 500: Internal error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/files?ownerId={{ownerId}}&mimeType={{mimeType}}&page={{page}}&size={{size}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "files" ],
+        "query" : [ {
+          "key" : "ownerId",
+          "value" : "{{ownerId}}",
+          "disabled" : true
+        }, {
+          "key" : "mimeType",
+          "value" : "{{mimeType}}",
+          "disabled" : true,
+          "description" : "Filter by content type (e.g., image/png)"
+        }, {
+          "key" : "page",
+          "value" : "{{page}}",
+          "disabled" : true
+        }, {
+          "key" : "size",
+          "value" : "{{size}}",
+          "disabled" : true
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Upload a file",
+    "request" : {
+      "method" : "POST",
+      "description" : "Upload a file\n\nResponses:\n- 201: File uploaded\n- 400: Invalid request\n- 401: Unauthorized\n- 413: File too large (max 50 MB)\n- 500: Internal error",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "multipart/form-data",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "formdata",
+        "formdata" : [ ]
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/files",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "files" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get file metadata",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get file metadata\n\nResponses:\n- 200: File metadata with download URL\n- 401: Unauthorized\n- 404: Not found\n- 500: Internal error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/files/:fileId?expiry={{expiry}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "files", ":fileId" ],
+        "query" : [ {
+          "key" : "expiry",
+          "value" : "{{expiry}}",
+          "disabled" : true,
+          "description" : "URL expiry in seconds"
+        } ],
+        "variable" : [ {
+          "key" : "fileId",
+          "value" : "{{fileId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Delete a file",
+    "request" : {
+      "method" : "DELETE",
+      "description" : "Delete a file\n\nResponses:\n- 204: File deleted\n- 401: Unauthorized\n- 404: Not found\n- 500: Internal error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/files/:fileId",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "files", ":fileId" ],
+        "variable" : [ {
+          "key" : "fileId",
+          "value" : "{{fileId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Direct download",
+    "request" : {
+      "method" : "GET",
+      "description" : "Direct download\n\nResponses:\n- 200: Binary file\n- 401: Unauthorized\n- 404: Not found\n- 500: Internal error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/files/:fileId/download",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "files", ":fileId", "download" ],
+        "variable" : [ {
+          "key" : "fileId",
+          "value" : "{{fileId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  } ]
+}

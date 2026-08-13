@@ -1,0 +1,110 @@
+{
+  "microserviceId" : "6a7de5e9a6ecca344572b778",
+  "mocks" : [ {
+    "id" : "690738ac-f457-499b-bf0e-178b1d91659a",
+    "microserviceId" : "6a7de5e9a6ecca344572b778",
+    "specMetadataId" : "6a7de602e3a11656ce5356b6",
+    "apiSpecName" : "File Storage Service",
+    "name" : "mock-file-storage-service",
+    "mockServiceName" : "mock-file-storage-service",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-9ec209b7",
+    "responseLatencyMs" : 0,
+    "mockUrl" : "mock-9ec209b7",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "requestCount" : 5,
+    "createdAt" : "2026-08-13T15:43:10.296Z",
+    "updatedAt" : "2026-08-13T15:43:14.075Z",
+    "endpoints" : [ {
+      "id" : "975b1e72-7ac4-42df-9f61-c10249dd11a0",
+      "mockId" : "690738ac-f457-499b-bf0e-178b1d91659a",
+      "path" : "/files",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"page\":0,\"size\":0,\"totalElements\":0,\"totalPages\":0,\"content\":[{\"id\":\"00000000-0000-0000-0000-000000000000\",\"fileName\":\"string\",\"size\":0,\"mimeType\":\"string\",\"visibility\":\"PUBLIC\",\"ownerId\":\"00000000-0000-0000-0000-000000000000\",\"folder\":\"string\",\"downloadUrl\":\"string\",\"urlExpiry\":\"2024-01-01T00:00:00Z\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}]}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T15:43:10.429Z",
+      "updatedAt" : "2026-08-13T15:43:10.430Z"
+    }, {
+      "id" : "e84fef6a-96d5-430e-ac7f-624a4c123524",
+      "mockId" : "690738ac-f457-499b-bf0e-178b1d91659a",
+      "path" : "/files",
+      "method" : "POST",
+      "responseStatus" : 201,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"fileName\":\"string\",\"size\":0,\"mimeType\":\"string\",\"visibility\":\"PUBLIC\",\"ownerId\":\"00000000-0000-0000-0000-000000000000\",\"folder\":\"string\",\"downloadUrl\":\"string\",\"urlExpiry\":\"2024-01-01T00:00:00Z\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"file\":\"string\",\"fileName\":\"string\",\"folder\":\"string\",\"visibility\":\"PRIVATE\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T15:43:10.445Z",
+      "updatedAt" : "2026-08-13T15:43:10.445Z"
+    }, {
+      "id" : "570708d7-9ba0-4f9a-9a5b-f86299f9b24a",
+      "mockId" : "690738ac-f457-499b-bf0e-178b1d91659a",
+      "path" : "/files/{fileId}",
+      "method" : "DELETE",
+      "responseStatus" : 204,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T15:43:10.475Z",
+      "updatedAt" : "2026-08-13T15:43:10.475Z"
+    }, {
+      "id" : "1202b54a-74f6-4042-9803-45e623c785a3",
+      "mockId" : "690738ac-f457-499b-bf0e-178b1d91659a",
+      "path" : "/files/{fileId}",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"fileName\":\"string\",\"size\":0,\"mimeType\":\"string\",\"visibility\":\"PUBLIC\",\"ownerId\":\"00000000-0000-0000-0000-000000000000\",\"folder\":\"string\",\"downloadUrl\":\"string\",\"urlExpiry\":\"2024-01-01T00:00:00Z\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T15:43:10.459Z",
+      "updatedAt" : "2026-08-13T15:43:10.459Z"
+    }, {
+      "id" : "a4cc6fff-c11b-459f-b905-26368851f3bb",
+      "mockId" : "690738ac-f457-499b-bf0e-178b1d91659a",
+      "path" : "/files/{fileId}/download",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-13T15:43:10.490Z",
+      "updatedAt" : "2026-08-13T15:43:10.490Z"
+    } ]
+  } ]
+}
